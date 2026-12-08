@@ -128,6 +128,11 @@ python -m uv run modelswap card --verify reports/cards/fixture-candidate-v1-cust
 
 ## Live demo
 
+The dashboard also exposes a published benchmark sensitivity check. With a
+ten-point similarity margin, eleven Terminal-Bench 2 pairs qualify in
+HarnessTax. At five points, none qualify. The six local support traces retain
+their own decision record. [Comparison data and replay design](docs/harness-change-experiment.md#how-much-evidence-survives-the-margin)
+
 The card-of-record browser is the same decision record as a page you can poke
 — the verdict, the quality / cost / latency deltas, and a trace table ranked
 by quality delta with a regressions-only filter. It reads the committed record

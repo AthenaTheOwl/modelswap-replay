@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import streamlit as st
@@ -222,3 +223,16 @@ st.caption(
     "this is the same `VerdictResult` the cli serializes into a decision record — "
     "no lookup, the gate logic ran on your inputs."
 )
+
+st.subheader("How many harness comparisons qualify?")
+st.write("HarnessTax tested 72 same-model comparisons on three coding benchmarks. "
+         "Choose how close the success rates must be. A pair qualifies when its entire "
+         "90% interval fits inside the margin.")
+with (APP_DIR / "docs" / "harnesstax-sensitivity.csv").open(encoding="utf-8", newline="") as handle:
+    margins = {row["margin_points"]: row for row in csv.DictReader(handle)}
+margin = st.selectbox("Similarity margin (percentage points)", list(margins))
+study = margins[margin]
+st.write(f"{study['qualifying_comparisons']} of 72 comparisons qualify. Their median cost ratio is "
+         f"{study['median_cost_ratio']}×. Terminal-Bench 2 contributes {study['terminal_bench_2']} pairs.")
+st.caption("Published December 3, 2026. These are the authors' benchmark runs. "
+           "[HarnessTax, Table 16](https://arxiv.org/html/2612.05657v1#A2.T16)")

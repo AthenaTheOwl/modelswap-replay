@@ -5,6 +5,21 @@ definitions, retrieval, context compaction, effort settings and reviewer prompts
 Treat a harness change as a candidate configuration with its own replay record.
 Keep the incumbent record intact and state exactly which inputs changed.
 
+## How much evidence survives the margin?
+
+HarnessTax Table 16 reports 72 same-model harness comparisons across three
+coding benchmarks. The authors counted a pair when its entire 90% interval
+for the success-rate difference fit inside their margin. Tightening that
+margin from ten points to five cuts the eligible set from 36 to nine. The
+median cost ratio barely moves, from 1.33 to 1.34. Terminal-Bench 2 contributes
+eleven comparisons to the wider set and zero to the narrower one.
+
+Choose the tolerated quality loss for the target route before reviewing the
+costs. If that route resembles Terminal-Bench 2 and requires the five-point
+margin, this table supplies no qualifying pair for it. The dashboard lets a
+reader switch between the paper's three margins. The six customer-support
+traces in the local replay have their own sample and revert rule. [HarnessTax Table 16](https://arxiv.org/html/2612.05657v1#A2.T16) · [Transcribed margins](harnesstax-sensitivity.csv)
+
 This repository already has useful pieces for the experiment: route fixtures,
 recorded responses, effort curves, written verdicts, revert thresholds and result
 cards that carry the sha256 of their source decision record plus an unsigned
