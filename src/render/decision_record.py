@@ -71,6 +71,7 @@ def render_decision_record(
     }
 
     yaml_text = yaml.dump(front_matter, Dumper=IndentDumper, sort_keys=False, allow_unicode=False, width=120)
+    cost_ratio = "n/a (zero-cost incumbent)" if summary.cost_delta_ratio is None else f"{summary.cost_delta_ratio:+.3f}"
     lines = [
         "---",
         yaml_text.rstrip(),
@@ -87,7 +88,7 @@ def render_decision_record(
         "## Deltas",
         f"- quality_delta: {summary.quality_delta:+.3f}",
         f"- cost_delta_per_request_usd: {summary.cost_delta_usd:+.4f}",
-        f"- cost_delta_ratio: {summary.cost_delta_ratio:+.3f}",
+        f"- cost_delta_ratio: {cost_ratio}",
         f"- latency_p95_delta_ms: {summary.latency_p95_delta_ms:+d}",
         f"- judge_candidate_win_rate: {judge.candidate_win_rate:.3f} "
         f"({judge.candidate_wins}/{judge.judged_count}, 95% Wilson interval "

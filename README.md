@@ -35,6 +35,16 @@ of requests, the minimum, and a 95% Wilson interval around the judge win rate.
 choice and what it changed: both committed fixture records went from `swap` to
 `defer`.
 
+The sampler counts each trace ID once per route inside the lookback window.
+Re-exporting the same requests leaves the sample and judge counts unchanged.
+If two rows disagree about the same trace, the replay reports the ID and stops.
+
+If both models serve the sample for free, the cost change is zero. If the
+candidate charges for requests the incumbent served for free, the decision
+record shows the dollar increase and stores `null` for the percentage change.
+That increase exceeds the route's relative cost limit. A candidate that passes
+the sample, quality, and judge checks gets `route-split-at-25%`.
+
 v0.1 is offline only. Two fixture routes (`customer-support` and
 `order-triage`) share one registry and one batch replay. Each route keeps its own
 decision record; the batch ledger makes partial failures visible. The judge is

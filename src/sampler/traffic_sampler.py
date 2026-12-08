@@ -26,10 +26,13 @@ class SampledRequest(BaseModel):
 
 def parse_since_days(since: str) -> int:
     if not since.endswith("d"):
-        raise ValueError("since must use day syntax, for example 7d")
-    days = int(since[:-1])
+        raise ValueError(f"bad --since {since!r}: use day syntax, for example 7d")
+    try:
+        days = int(since[:-1])
+    except ValueError as err:
+        raise ValueError(f"bad --since {since!r}: use a whole number of days, for example 7d") from err
     if days <= 0:
-        raise ValueError("since must be positive")
+        raise ValueError(f"bad --since {since!r}: the lookback must be positive")
     return days
 
 
@@ -42,9 +45,15 @@ def sample_requests(route: RouteConfig, registry_path: str | Path, since: str = 
     days = parse_since_days(since)
     end = max(record.timestamp for record in records)
     start = end - timedelta(days=days)
-    windowed = [record for record in records if start <= record.timestamp <= end]
+    by_trace: dict[str, SampledRequest] = {}
+    for record in records:
+        if start <= record.timestamp <= end:
+            previous = by_trace.setdefault(record.trace_id, record)
+            if previous != record:
+                raise ValueError(f"conflicting records for trace_id {record.trace_id!r} on route {route.name!r}")
+
     grouped: dict[str, list[SampledRequest]] = defaultdict(list)
-    for record in windowed:
+    for record in by_trace.values():
         grouped[record.timestamp.date().isoformat()].append(record)
 
     sampled: list[SampledRequest] = []

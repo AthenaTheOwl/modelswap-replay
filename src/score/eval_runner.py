@@ -23,7 +23,7 @@ class ScoreSummary(BaseModel):
     sample_count: int
     quality_delta: float
     cost_delta_usd: float
-    cost_delta_ratio: float
+    cost_delta_ratio: float | None
     latency_p95_delta_ms: int
     dimension_deltas: dict[str, float]
     trace_scores: list[TraceScore]
@@ -58,14 +58,17 @@ class EvalRunner:
         incumbent_cost = average([sample.incumbent_cost_usd for sample in samples])
         candidate_cost = average([by_trace[sample.trace_id].cost_usd for sample in samples])
         cost_delta_usd = candidate_cost - incumbent_cost
-        cost_delta_ratio = 0.0 if incumbent_cost == 0 else cost_delta_usd / incumbent_cost
+        if incumbent_cost > 0:
+            cost_delta_ratio = round(cost_delta_usd / incumbent_cost, 3)
+        else:
+            cost_delta_ratio = None if candidate_cost > 0 else 0.0
         latency_deltas = [score.latency_delta_ms for score in trace_scores]
 
         return ScoreSummary(
             sample_count=len(samples),
             quality_delta=round(candidate_quality - incumbent_quality, 3),
             cost_delta_usd=round(cost_delta_usd, 4),
-            cost_delta_ratio=round(cost_delta_ratio, 3),
+            cost_delta_ratio=cost_delta_ratio,
             latency_p95_delta_ms=percentile95(latency_deltas),
             dimension_deltas=dimension_deltas(samples, responses),
             trace_scores=trace_scores,

@@ -64,6 +64,7 @@ def render_show(record: dict) -> str:
 
     quality = deltas.get("quality", 0.0)
     cost_ratio = deltas.get("cost_ratio", 0.0)
+    cost_display = "n/a (zero-cost incumbent)" if cost_ratio is None else _fmt_signed(cost_ratio, 3)
     latency = deltas.get("latency_p95_ms", 0)
 
     headline = {
@@ -92,7 +93,7 @@ def render_show(record: dict) -> str:
     lines.append(f"  {'metric':<22}{'value':>12}")
     lines.append(f"  {'-' * 22}{'-' * 12:>12}")
     lines.append(f"  {'quality':<22}{_fmt_signed(quality, 3):>12}")
-    lines.append(f"  {'cost ratio':<22}{_fmt_signed(cost_ratio, 3):>12}")
+    lines.append(f"  {'cost ratio':<22}{cost_display:>12}")
     lines.append(f"  {'latency p95 (ms)':<22}{f'{latency:+d}':>12}")
     lines.append(f"  {'judge win-rate':<22}{win_rate:>11.0%}")
     if judged is not None and ci_low is not None and ci_high is not None:
@@ -270,7 +271,7 @@ def replay(
             route, release_id, since, routes_path, recorded_root
         )
     except ValueError as err:
-        raise click.ClickException(f"bad --since {since!r}: {err}")
+        raise click.ClickException(str(err)) from err
     except FileNotFoundError as err:
         raise click.ClickException(str(err))
 
@@ -341,7 +342,7 @@ def batch_replay(
                 route, release_id, since, routes_path, recorded_root
             )
         except ValueError as err:
-            raise click.ClickException(f"bad --since {since!r}: {err}")
+            raise click.ClickException(str(err)) from err
         except FileNotFoundError as err:
             raise click.ClickException(str(err))
         out_path.write_text(record, encoding="utf-8")
@@ -389,7 +390,7 @@ def curve(route_name: str, release_id: str, efforts: str, since: str, routes_pat
         try:
             _s, _r, judge, summary, verdict, _rec = run_replay_for_route(route, setting_id, since, routes_path, recorded_root)
         except ValueError as err:
-            raise click.ClickException(f"bad --since {since!r}: {err}")
+            raise click.ClickException(str(err)) from err
         rows.append({
             "effort": effort,
             "release_id": setting_id,
@@ -411,8 +412,10 @@ def curve(route_name: str, release_id: str, efforts: str, since: str, routes_pat
         click.echo(f"  {'effort':<8} {'verdict':<20} {'quality':>8} {'cost':>8} {'p95 ms':>8} {'judge':>6} {'n':>4}  judge 95% CI")
         for r in rows:
             low, high = r["judge_win_rate_ci95"]
+            ratio = r["cost_delta_ratio"]
+            cost_display = "n/a" if ratio is None else f"{ratio:+.1%}"
             click.echo(f"  {r['effort']:<8} {r['verdict']:<20} {r['quality_delta']:>+8.3f} "
-                       f"{r['cost_delta_ratio']:>+8.1%} {r['latency_p95_delta_ms']:>+8.0f} {r['judge_candidate_win_rate']:>6.0%} "
+                       f"{cost_display:>8} {r['latency_p95_delta_ms']:>+8.0f} {r['judge_candidate_win_rate']:>6.0%} "
                        f"{r['request_count']:>4}  {low:.0%}-{high:.0%}")
         click.echo(f"minimum sample for a non-defer verdict: {route.sample.required_sample_count()} requests")
         click.echo("cheapest setting that clears the revert thresholds: " + (pick["effort"] if pick else "none"))

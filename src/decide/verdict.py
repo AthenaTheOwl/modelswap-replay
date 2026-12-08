@@ -48,6 +48,11 @@ def choose_verdict(
             rationale=[f"judge candidate win rate {summary.judge_candidate_win_rate} is below 0.5"],
         )
 
+    if summary.cost_delta_ratio is None:
+        return VerdictResult(
+            verdict="route-split-at-25%",
+            rationale=["candidate incurred cost against a zero-cost incumbent, exceeding the relative cost limit"],
+        )
     cost_over = summary.cost_delta_ratio > threshold.cost_increase_max
     latency_over = summary.latency_p95_delta_ms > threshold.latency_p95_regression_ms_max
     if cost_over or latency_over:

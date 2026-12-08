@@ -49,7 +49,7 @@ deltas = record.get("deltas", {}) or {}
 judge = record.get("judge", {}) or {}
 
 quality = float(deltas.get("quality", 0.0))
-cost_ratio = float(deltas.get("cost_ratio", 0.0))
+cost_ratio = deltas.get("cost_ratio", 0.0)
 latency = int(deltas.get("latency_p95_ms", 0))
 win_rate = float(judge.get("candidate_win_rate", 0.0))
 
@@ -59,7 +59,7 @@ col2.metric("quality delta", f"{quality:+.3f}")
 col3.metric("judge win-rate", f"{win_rate:.0%}")
 
 col4, col5, col6 = st.columns(3)
-col4.metric("cost ratio", f"{cost_ratio:+.3f}")
+col4.metric("cost ratio", "n/a (zero-cost incumbent)" if cost_ratio is None else f"{cost_ratio:+.3f}")
 col5.metric("latency p95 (ms)", f"{latency:+d}")
 col6.metric(
     "sampled requests",
@@ -150,10 +150,14 @@ with ic1:
         value=float(win_rate), step=0.01,
     )
 with ic2:
-    in_cost_ratio = st.slider(
-        "cost delta ratio", min_value=-1.0, max_value=2.0,
-        value=float(cost_ratio), step=0.005, format="%.3f",
-    )
+    if cost_ratio is None:
+        in_cost_ratio = None
+        st.caption("The incumbent was free. Any positive candidate cost exceeds the relative cost limit.")
+    else:
+        in_cost_ratio = st.slider(
+            "cost delta ratio", min_value=-1.0, max_value=2.0,
+            value=float(cost_ratio), step=0.005, format="%.3f",
+        )
     in_latency = st.slider(
         "latency p95 delta (ms)", min_value=-1000, max_value=2000,
         value=int(latency), step=5,
@@ -182,7 +186,7 @@ live_summary = ScoreSummary(
     sample_count=int(in_sample_count),
     quality_delta=round(float(in_quality), 3),
     cost_delta_usd=0.0,
-    cost_delta_ratio=round(float(in_cost_ratio), 3),
+    cost_delta_ratio=None if in_cost_ratio is None else round(in_cost_ratio, 3),
     latency_p95_delta_ms=int(in_latency),
     dimension_deltas={},
     trace_scores=[],

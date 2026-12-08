@@ -41,7 +41,10 @@
       "properties": {
         "quality": { "type": "number" },
         "cost_per_request_usd": { "type": "number" },
-        "cost_ratio": { "type": "number" },
+        "cost_ratio": {
+          "type": ["number", "null"],
+          "description": "Relative change in mean request cost. Null when a paid candidate replaces a zero-cost incumbent. Zero when both are free."
+        },
         "latency_p95_ms": { "type": "integer" }
       },
       "additionalProperties": false
