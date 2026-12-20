@@ -8,6 +8,19 @@ sample, and five of six is compatible with a coin (95% interval 44% to 97%).
 The record still carries the dated revert rule, written before any swap
 goes live.
 
+## Give the incumbent another draft
+
+Open `streamlit run streamlit_app.py` and pick **Compare the paper’s agents**.
+On the seven hand-designed comparisons, a team beats the starting single agent
+four times. Switch to the tuned agent. All four wins disappear. Now try the
+automated survey. Three team scores still lead the tuned agent, and one of the
+three intervals crosses zero. The missing ninth pair stays out of the count.
+
+[Table 2, Luyten et al.](https://arxiv.org/html/2612.28759v1) supplies the
+[16 rows](docs/agent-comparisons.csv). The [Field Brief recount](https://github.com/AthenaTheOwl/ai-field-brief/blob/d809bf4490f8c3dd1cbc4efce0fffc8f2d0d86da/scripts/replay_w51_comparisons.py)
+uses the same transcription. Use these comparisons to choose a control for
+your trial. The customer support verdict uses only its own traces.
+
 ## What it does
 
 Swapping the model behind a router is a one-line config change and a quiet

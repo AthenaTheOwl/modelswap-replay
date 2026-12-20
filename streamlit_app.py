@@ -29,6 +29,41 @@ st.caption(
     "against a candidate release, score it, and read the decision record."
 )
 
+if st.radio("Exercise", ["Review a route", "Compare the paper’s agents"], horizontal=True) == "Compare the paper’s agents":
+    st.header("What did the team beat?")
+    st.write("Hold the team fixed and give the single agent design time. Each row compares test scores on the same benchmark.")
+    design = st.radio("Design", ["Hand-designed", "Automated survey"], horizontal=True)
+    arm = st.radio("Compare with", ["Starting agent", "Tuned agent"], horizontal=True)
+    code = "hand" if design == "Hand-designed" else "survey"
+    tuned = arm == "Tuned agent"
+    with (APP_DIR / "docs" / "agent-comparisons.csv").open(encoding="utf-8", newline="") as handle:
+        trials = [row for row in csv.DictReader(handle) if row["design"] == code]
+    comparisons = []
+    for row in trials:
+        if not row["multi"]:
+            st.info(f"{row['benchmark']} · {row['model']} has no reported team score. It stays out of the denominator.")
+            continue
+        team = float(row["multi"])
+        control = float(row["tuned_single" if tuned else "base_single"])
+        entry = {"Task": row["benchmark"], "Model": row["model"], "Team": team, arm: control,
+                 "Team ahead": "yes" if team > control else "tie" if team == control else "no"}
+        if tuned:
+            entry["Paired difference (points)"] = row["reported_delta"]
+            entry["95% interval"] = f"{row['interval_low']} to {row['interval_high']}"
+        comparisons.append(entry)
+    ahead = sum(r["Team ahead"] == "yes" for r in comparisons)
+    st.metric("Team ahead on displayed scores", f"{ahead} of {len(comparisons)}")
+    if tuned:
+        clear = sum(float(row["interval_low"]) > 0 for row in trials if row["multi"])
+        st.write(f"{clear} paired intervals lie entirely above zero.")
+        st.caption("The paper reports paired differences separately. They can differ by 0.1 from subtracting rounded scores.")
+    st.dataframe(comparisons, hide_index=True, use_container_width=True)
+    st.caption("The same model can appear on several tasks. Each row counts once. These published scores stay separate from the local route decision.")
+    st.markdown("[Luyten et al., Table 2](https://arxiv.org/html/2612.28759v1) · [Read the Field Brief](https://ai-field-brief.vercel.app/briefs/2026-W51)")
+    st.download_button("Download all 16 published comparisons", (APP_DIR / "docs/agent-comparisons.csv").read_bytes(),
+                       file_name="agent-comparisons.csv", mime="text/csv")
+    st.stop()
+
 if not DECISION_PATH.exists():
     st.warning(
         "decision record not found at "
