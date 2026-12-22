@@ -33,7 +33,7 @@ modelswap-replay makes the swap go through a gate. It samples recent traffic
 for each registered route, replays it against the candidate, scores quality, cost,
 and latency against the incumbent, runs a pairwise judge over the qualitative
 axes the eval suite misses, and writes each result to a Markdown file with
-YAML front matter. That file — the decision record — is the deliverable, not
+YAML front matter. That file (the decision record) is the deliverable, not
 the verdict it carries. You can review it, validate it against a schema, and
 merge it. And it carries a `revert_threshold:` block written before the swap
 ships: the quality drop, cost increase, and p95 regression that will pull the
@@ -147,7 +147,7 @@ HarnessTax. At five points, none qualify. The six local support traces retain
 their own decision record. [Comparison data and replay design](docs/harness-change-experiment.md#how-much-evidence-survives-the-margin)
 
 The card-of-record browser is the same decision record as a page you can poke
-— the verdict, the quality / cost / latency deltas, and a trace table ranked
+with the verdict, the quality / cost / latency deltas, and a trace table ranked
 by quality delta with a regressions-only filter. It reads the committed record
 directly: no network, no secrets.
 
@@ -173,9 +173,9 @@ The decision record borrows its shape from the rest of the portfolio, so a
 gate here looks like a gate there:
 
 - [trace-to-eval-harness](https://github.com/AthenaTheOwl/trace-to-eval-harness)
-  — turns production traces into the eval suite this gate replays against.
+  which turns production traces into the eval suite this gate replays against.
 - [procurement-negotiation-lab](https://github.com/AthenaTheOwl/procurement-negotiation-lab)
-  — the same written-verdict-with-a-revert-rule discipline, pointed at a
+  which is the same written-verdict-with-a-revert-rule discipline, pointed at a
   different decision.
 
 ## Run it in full

@@ -1,6 +1,6 @@
-# Spec 0001 — Tasks (ModelSwap Replay)
+# Spec 0001: Tasks (ModelSwap Replay)
 
-First PR (the scaffold — this commit):
+First PR (the scaffold, this commit):
 
 - [x] R-MSR-001 scaffold: README + LICENSE + AGENTS.md + .gitignore
 - [x] R-MSR-001 specs/0001-foundation/{requirements,design,tasks,acceptance}.md
