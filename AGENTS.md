@@ -1,4 +1,4 @@
-# AGENTS.md — modelswap-replay
+# AGENTS.md: modelswap-replay
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the rest of the AthenaTheOwl portfolio so an
@@ -37,11 +37,11 @@ These roles exist in the spec ledger; v0 does not implement them.
 
 - `voice_lint.py` mirrored from athena-site, run on every emitted
   decision record
-- `spec_check.py` — every `R-MSR-*` ID in `specs/` is implemented or
+- `spec_check.py`: every `R-MSR-*` ID in `specs/` is implemented or
   tested by the time its parent PR merges
-- `validate_schemas.py` — `decision-record.schema.json` validates every
+- `validate_schemas.py`: `decision-record.schema.json` validates every
   file under `decisions/model-swap/`
-- `revert_threshold_present.py` — fails if a decision record has no
+- `revert_threshold_present.py`: fails if a decision record has no
   `revert_threshold:` block
 
 ## Out of scope

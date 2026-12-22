@@ -1,4 +1,4 @@
-# Spec 0002 - Design
+# Spec 0002: Design
 
 ## CLI
 

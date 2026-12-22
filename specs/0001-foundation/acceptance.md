@@ -1,4 +1,4 @@
-# Spec 0001 — Acceptance (ModelSwap Replay)
+# Spec 0001: Acceptance (ModelSwap Replay)
 
 v0 (this scaffold PR) is done when:
 

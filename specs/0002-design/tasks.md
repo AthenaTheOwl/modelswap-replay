@@ -1,4 +1,4 @@
-# Spec 0002 - Tasks
+# Spec 0002: Tasks
 
 - [x] R-MSR-002 `config/routes.yaml` and route schema
 - [x] R-MSR-002 typed Pydantic route models

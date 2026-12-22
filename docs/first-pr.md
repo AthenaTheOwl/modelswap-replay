@@ -19,9 +19,9 @@ reads pre-recorded responses from `tests/fixtures/`.
 
 New:
 
-- `pyproject.toml` — Python 3.11, `uv`, `pydantic`, `jsonschema`, `click`
-- `cli/main.py` — `click` group with `replay`
-- `config/routes.yaml` — one example route (`customer-support`)
+- `pyproject.toml`: Python 3.11, `uv`, `pydantic`, `jsonschema`, `click`
+- `cli/main.py`: `click` group with `replay`
+- `config/routes.yaml`: one example route (`customer-support`)
 - `src/__init__.py`
 - `src/sampler/traffic_sampler.py`
 - `src/replay/replay_runner.py` + offline adapter
@@ -49,9 +49,9 @@ New:
 
 Modified:
 
-- `README.md` — replace placeholder "How to run" with the real command
-- `specs/0001-foundation/tasks.md` — check off the spec-0002 rows
-- `AGENTS.md` — point Gates section at real scripts
+- `README.md`: replace placeholder "How to run" with the real command
+- `specs/0001-foundation/tasks.md`: check off the spec-0002 rows
+- `AGENTS.md`: point Gates section at real scripts
 
 ## Verification
 
